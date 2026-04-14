@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe – drg. Spesialis Penyakit Mulut | Ciayumajakuning</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+–bg: #F5F2EE;
+–surface: #EDEAE4;
+–border: #C9C3B8;
+–border-dark: #8A8278;
+–text: #2C2825;
+–text-muted: #7A746C;
+–accent: #3D6B5C;
+–accent-light: #C8DDD7;
+–accent-pale: #EAF2F0;
+–red: #C05C4B;
+–wire: #B0A89E;
+–wire-dark: #7A746C;
+–label-bg: #2C2825;
+–label-text: #F5F2EE;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: #E8E4DE;
+color: var(–text);
+padding: 40px 20px;
+}
+
+/* ─── META WRAPPER ─── */
+.meta-header {
+max-width: 1100px;
+margin: 0 auto 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+}
+.meta-title {
+font-family: ‘DM Serif Display’, serif;
+font-size: 22px;
+color: var(–text);
+}
+.meta-title span { color: var(–accent); font-style: italic; }
+.meta-badge {
+background: var(–label-bg);
+color: var(–label-text);
+font-size: 11px;
+font-weight: 500;
+letter-spacing: .12em;
+text-transform: uppercase;
+padding: 6px 14px;
+border-radius: 20px;
+}
+
+/* ─── SECTION LABELS ─── */
+.section-nav {
+max-width: 1100px;
+margin: 0 auto 20px;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+.nav-chip {
+font-size: 11px;
+font-weight: 500;
+letter-spacing: .1em;
+text-transform: uppercase;
+padding: 5px 12px;
+border: 1px solid var(–border-dark);
+border-radius: 20px;
+color: var(–text-muted);
+background: var(–surface);
+cursor: default;
+}
+.nav-chip.active {
+background: var(–accent);
+color: white;
+border-color: var(–accent);
+}
+
+/* ─── WIREFRAME FRAME ─── */
+.wireframe {
+max-width: 1100px;
+margin: 0 auto;
+background: var(–bg);
+border: 2px solid var(–border-dark);
+border-radius: 16px;
+overflow: hidden;
+box-shadow: 0 20px 60px rgba(44,40,37,.12);
+}
+
+/* BROWSER BAR */
+.browser-bar {
+background: var(–surface);
+border-bottom: 1.5px solid var(–border);
+padding: 12px 20px;
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.dots { display: flex; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(–border-dark); }
+.url-bar {
+flex: 1;
+background: var(–bg);
+border: 1.5px solid var(–border);
+border-radius: 6px;
+padding: 5px 14px;
+font-size: 12px;
+color: var(–text-muted);
+}
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px 32px;
+background: var(–surface);
+border-top: 1.5px dashed var(–border);
+border-bottom: 1.5px dashed var(–border);
+}
+.section-label {
+font-size: 10px;
+font-weight: 600;
+letter-spacing: .15em;
+text-transform: uppercase;
+color: var(–accent);
+white-space: nowrap;
+background: var(–accent-pale);
+padding: 3px 10px;
+border-radius: 4px;
+border: 1px solid var(–accent-light);
+}
+.section-divider hr {
+flex: 1;
+border: none;
+border-top: 1.5px dashed var(–border);
+}
+.section-num {
+font-size: 10px;
+font-weight: 600;
+color: var(–wire-dark);
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 4px;
+padding: 2px 8px;
+}
+
+/* ─── WIREFRAME ELEMENTS ─── */
+.wire-box {
+border: 1.5px solid var(–wire);
+border-radius: 6px;
+background: var(–accent-pale);
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+color: var(–wire-dark);
+font-size: 11px;
+font-weight: 500;
+line-height: 1.4;
+position: relative;
+}
+.wire-box.dark {
+background: var(–accent);
+border-color: var(–accent);
+color: white;
+}
+.wire-box.accent {
+background: var(–accent-light);
+border-color: var(–accent);
+color: var(–accent);
+}
+.wire-box.image {
+background: var(–surface);
+border-style: dashed;
+}
+.wire-box.image::after {
+content: ‘✕’;
+position: absolute;
+font-size: 28px;
+color: var(–border);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-weight: 300;
+pointer-events: none;
+}
+.wire-text {
+height: 10px;
+background: var(–border);
+border-radius: 3px;
+}
+.wire-text.short { width: 60%; }
+.wire-text.medium { width: 80%; }
+.wire-text.full { width: 100%; }
+.wire-text.small { height: 7px; }
+
+/* ─── GRID HELPERS ─── */
+.row { display: flex; gap: 16px; }
+.col-1 { flex: 1; }
+.col-2 { flex: 2; }
+.col-3 { flex: 3; }
+.col-4 { flex: 4; }
+
+/* ══════════════════════════════
+SECTION 1: NAVBAR
+══════════════════════════════ */
+.s-navbar {
+padding: 16px 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+.nav-logo {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.logo-mark {
+width: 38px; height: 38px;
+border: 2px solid var(–accent);
+border-radius: 8px;
+display: flex; align-items: center; justify-content: center;
+font-size: 14px; font-weight: 700; color: var(–accent);
+}
+.logo-text { display: flex; flex-direction: column; gap: 4px; }
+.nav-links { display: flex; gap: 10px; }
+.nav-link {
+height: 8px; width: 52px; background: var(–border); border-radius: 3px;
+}
+.nav-cta {
+height: 34px; width: 110px;
+background: var(–accent); border-radius: 6px;
+display: flex; align-items: center; justify-content: center;
+font-size: 11px; color: white; font-weight: 600; letter-spacing: .05em;
+}
+
+/* ══════════════════════════════
+SECTION 2: HERO
+══════════════════════════════ */
+.s-hero {
+padding: 60px 32px 56px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px;
+align-items: center;
+background: linear-gradient(135deg, var(–bg) 60%, var(–accent-pale) 100%);
+position: relative;
+overflow: hidden;
+}
+.s-hero::before {
+content: ‘’;
+position: absolute;
+right: -40px; top: -40px;
+width: 300px; height: 300px;
+border-radius: 50%;
+background: var(–accent-light);
+opacity: .3;
+}
+.hero-left { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+.hero-tag {
+display: inline-flex; align-items: center; gap: 6px;
+background: var(–accent-pale); border: 1px solid var(–accent-light);
+border-radius: 20px; padding: 5px 12px; width: fit-content;
+font-size: 11px; color: var(–accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.hero-h1 { display: flex; flex-direction: column; gap: 6px; }
+.h1-line { height: 22px; background: var(–text); border-radius: 4px; }
+.h1-line.name { height: 26px; background: var(–accent); }
+.hero-sub { display: flex; flex-direction: column; gap: 7px; }
+.hero-actions { display: flex; gap: 10px; margin-top: 8px; }
+.btn-primary {
+height: 44px; padding: 0 22px; background: var(–accent);
+border-radius: 8px; display: flex; align-items: center; justify-content: center;
+font-size: 12px; color: white; font-weight: 600; gap: 6px;
+}
+.btn-secondary {
+height: 44px; padding: 0 22px;
+border: 1.5px solid var(–border-dark); border-radius: 8px;
+display: flex; align-items: center; justify-content: center;
+font-size: 12px; color: var(–text-muted); font-weight: 500;
+}
+.hero-stats { display: flex; gap: 20px; margin-top: 8px; }
+.stat-item { display: flex; flex-direction: column; gap: 5px; }
+.stat-num { height: 20px; width: 50px; background: var(–accent); border-radius: 4px; }
+.stat-desc { height: 7px; width: 70px; background: var(–border); border-radius: 3px; }
+.hero-right { position: relative; z-index: 1; }
+.hero-img {
+width: 100%; aspect-ratio: 3/4; max-width: 320px;
+border: 2px dashed var(–border-dark); border-radius: 16px;
+background: var(–surface); display: flex; flex-direction: column;
+align-items: center; justify-content: center; gap: 8px;
+color: var(–wire-dark); font-size: 11px; margin: 0 auto;
+position: relative;
+}
+.hero-img .img-cross {
+font-size: 48px; color: var(–border); line-height: 1;
+}
+.hero-badge {
+position: absolute; bottom: 20px; left: -20px;
+background: white; border: 1.5px solid var(–border);
+border-radius: 10px; padding: 10px 14px; display: flex; gap: 8px; align-items: center;
+box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.badge-icon {
+width: 28px; height: 28px; background: var(–accent-light);
+border-radius: 6px; flex-shrink: 0;
+}
+.badge-lines { display: flex; flex-direction: column; gap: 5px; }
+
+/* ══════════════════════════════
+SECTION 3: TRUST BAR
+══════════════════════════════ */
+.s-trust {
+padding: 18px 32px;
+background: var(–text);
+display: flex; align-items: center; justify-content: space-between; gap: 16px;
+flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: 8px; }
+.trust-icon { width: 20px; height: 20px; border-radius: 4px; background: var(–accent-light); flex-shrink: 0; }
+.trust-lines { display: flex; flex-direction: column; gap: 4px; }
+.trust-line { height: 6px; background: rgba(255,255,255,.25); border-radius: 2px; }
+.trust-sep { width: 1px; height: 28px; background: rgba(255,255,255,.15); }
+
+/* ══════════════════════════════
+SECTION 4: ABOUT
+══════════════════════════════ */
+.s-about {
+padding: 56px 32px;
+display: grid;
+grid-template-columns: 1fr 1.4fr;
+gap: 48px;
+align-items: center;
+}
+.about-img-wrap { display: flex; flex-direction: column; gap: 14px; }
+.about-main-img {
+width: 100%; aspect-ratio: 1/1.1;
+border: 2px dashed var(–border-dark); border-radius: 16px;
+background: var(–surface); display: flex; flex-direction: column;
+align-items: center; justify-content: center; gap: 6px;
+color: var(–wire-dark); font-size: 11px;
+}
+.about-cert-row { display: flex; gap: 10px; }
+.cert-badge {
+flex: 1; height: 52px; border: 1.5px solid var(–border); border-radius: 8px;
+background: var(–surface); display: flex; align-items: center; justify-content: center;
+gap: 6px; padding: 0 10px;
+}
+.cert-icon { width: 20px; height: 20px; border-radius: 4px; background: var(–accent-light); flex-shrink: 0; }
+.cert-line { height: 7px; background: var(–border); border-radius: 3px; flex: 1; }
+.about-content { display: flex; flex-direction: column; gap: 18px; }
+.about-tag { display: flex; gap: 6px; }
+.about-h2 { display: flex; flex-direction: column; gap: 8px; }
+.h2-line { height: 18px; background: var(–text); border-radius: 4px; }
+.h2-line.accent { background: var(–accent); }
+.about-body { display: flex; flex-direction: column; gap: 6px; }
+.about-expertise { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.expertise-item {
+display: flex; align-items: center; gap: 10px;
+padding: 10px 14px; border: 1.5px solid var(–border); border-radius: 8px;
+background: var(–surface);
+}
+.exp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(–accent); flex-shrink: 0; }
+.exp-line { height: 8px; flex: 1; background: var(–border); border-radius: 3px; }
+.exp-tag { height: 20px; width: 60px; background: var(–accent-light); border-radius: 4px; flex-shrink: 0; }
+
+/* ══════════════════════════════
+SECTION 5: LAYANAN
+══════════════════════════════ */
+.s-layanan {
+padding: 56px 32px;
+background: var(–accent-pale);
+border-top: 1.5px solid var(–accent-light);
+border-bottom: 1.5px solid var(–accent-light);
+}
+.section-heading { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-bottom: 36px; }
+.sh-tag { display: flex; justify-content: center; }
+.sh-h { display: flex; flex-direction: column; gap: 7px; align-items: center; }
+.sh-line { height: 16px; background: var(–text); border-radius: 4px; }
+.sh-sub { height: 8px; background: var(–border); border-radius: 3px; }
+.layanan-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+.layanan-card {
+background: var(–bg); border: 1.5px solid var(–border); border-radius: 12px;
+padding: 24px 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.card-icon {
+width: 44px; height: 44px; border-radius: 10px; background: var(–accent-light);
+border: 1.5px solid var(–accent);
+}
+.card-title { display: flex; flex-direction: column; gap: 6px; }
+.card-t { height: 13px; background: var(–text); border-radius: 3px; }
+.card-body-lines { display: flex; flex-direction: column; gap: 5px; }
+.card-cta {
+height: 32px; background: var(–accent); border-radius: 6px;
+display: flex; align-items: center; justify-content: center;
+font-size: 10px; color: white; font-weight: 600; margin-top: 4px;
+}
+.layanan-cta { text-align: center; margin-top: 28px; }
+.layanan-cta-btn {
+display: inline-flex; align-items: center; gap: 8px;
+height: 44px; padding: 0 28px; background: var(–accent);
+border-radius: 8px; font-size: 12px; color: white; font-weight: 600;
+}
+
+/* ══════════════════════════════
+SECTION 6: WILAYAH PELAYANAN
+══════════════════════════════ */
+.s-wilayah {
+padding: 56px 32px;
+display: grid;
+grid-template-columns: 1.1fr 1fr;
+gap: 40px;
+align-items: start;
+}
+.wilayah-content { display: flex; flex-direction: column; gap: 20px; }
+.wilayah-kota { display: flex; flex-direction: column; gap: 10px; }
+.kota-item {
+display: flex; align-items: center; gap: 12px;
+padding: 14px 16px; border: 1.5px solid var(–border); border-radius: 8px;
+background: var(–surface);
+}
+.kota-dot { width: 10px; height: 10px; border-radius: 50%; background: var(–accent); flex-shrink: 0; }
+.kota-name { height: 10px; width: 80px; background: var(–text); border-radius: 3px; }
+.kota-desc { height: 7px; flex: 1; background: var(–border); border-radius: 3px; }
+.kota-item.featured { border-color: var(–accent); background: var(–accent-pale); }
+.map-placeholder {
+width: 100%; aspect-ratio: 1;
+border: 2px dashed var(–border-dark); border-radius: 16px;
+background: var(–surface); display: flex; flex-direction: column;
+align-items: center; justify-content: center; gap: 8px;
+color: var(–wire-dark); font-size: 11px;
+}
+.map-pin { font-size: 32px; }
+
+/* ══════════════════════════════
+SECTION 7: TESTIMONI
+══════════════════════════════ */
+.s-testimoni {
+padding: 56px 32px;
+background: var(–text);
+}
+.testi-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+margin-top: 32px;
+}
+.testi-card {
+background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+border-radius: 12px; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px;
+}
+.testi-stars { display: flex; gap: 4px; }
+.star { width: 14px; height: 14px; background: #D4A84B; border-radius: 3px; }
+.testi-body { display: flex; flex-direction: column; gap: 5px; }
+.testi-line { height: 7px; background: rgba(255,255,255,.2); border-radius: 3px; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.author-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(–accent-light); flex-shrink: 0; }
+.author-info { display: flex; flex-direction: column; gap: 5px; }
+.author-name { height: 8px; width: 80px; background: rgba(255,255,255,.35); border-radius: 3px; }
+.author-loc { height: 6px; width: 60px; background: rgba(255,255,255,.15); border-radius: 3px; }
+.testi-heading .sh-line { background: rgba(255,255,255,.8); }
+.testi-heading .sh-sub { background: rgba(255,255,255,.25); }
+.testi-heading .hero-tag { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); color: var(–accent-light); }
+
+/* ══════════════════════════════
+SECTION 8: ARTIKEL / BLOG
+══════════════════════════════ */
+.s-artikel {
+padding: 56px 32px;
+background: var(–bg);
+}
+.artikel-grid {
+display: grid;
+grid-template-columns: 1.6fr 1fr 1fr;
+gap: 16px;
+margin-top: 32px;
+}
+.artikel-card { border: 1.5px solid var(–border); border-radius: 12px; overflow: hidden; }
+.artikel-img { width: 100%; aspect-ratio: 16/9; background: var(–surface); border-bottom: 1.5px solid var(–border); display: flex; align-items: center; justify-content: center; color: var(–wire-dark); font-size: 11px; }
+.artikel-card.featured .artikel-img { aspect-ratio: 4/3; }
+.artikel-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.artikel-tag { height: 18px; width: 80px; background: var(–accent-light); border-radius: 4px; }
+.artikel-title { display: flex; flex-direction: column; gap: 5px; }
+.artikel-t { height: 11px; background: var(–text); border-radius: 3px; }
+.artikel-meta { display: flex; gap: 10px; }
+.artikel-meta-item { height: 7px; width: 60px; background: var(–border); border-radius: 3px; }
+
+/* ══════════════════════════════
+SECTION 9: CTA KONSULTASI
+══════════════════════════════ */
+.s-cta {
+padding: 56px 32px;
+background: var(–accent);
+display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+.cta-content { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.cta-h { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.cta-line { height: 20px; background: rgba(255,255,255,.8); border-radius: 4px; }
+.cta-sub { height: 8px; background: rgba(255,255,255,.4); border-radius: 3px; }
+.cta-buttons { display: flex; gap: 12px; }
+.cta-btn-1 {
+height: 48px; padding: 0 28px; background: white;
+border-radius: 8px; display: flex; align-items: center; justify-content: center;
+font-size: 12px; color: var(–accent); font-weight: 700;
+}
+.cta-btn-2 {
+height: 48px; padding: 0 28px;
+border: 2px solid rgba(255,255,255,.6); border-radius: 8px;
+display: flex; align-items: center; justify-content: center;
+font-size: 12px; color: white; font-weight: 600;
+}
+.cta-channels { display: flex; gap: 10px; }
+.channel-badge {
+display: flex; align-items: center; gap: 6px;
+background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+border-radius: 20px; padding: 6px 14px;
+font-size: 10px; color: white; font-weight: 500;
+}
+.channel-icon { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,.4); flex-shrink: 0; }
+
+/* ══════════════════════════════
+SECTION 10: FOOTER
+══════════════════════════════ */
+.s-footer {
+padding: 40px 32px 28px;
+background: #1E1C1A;
+display: flex; flex-direction: column; gap: 24px;
+}
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+.footer-brand { display: flex; flex-direction: column; gap: 12px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col-title { height: 10px; width: 80px; background: rgba(255,255,255,.5); border-radius: 3px; }
+.footer-link { height: 7px; background: rgba(255,255,255,.2); border-radius: 3px; }
+.footer-link.w60 { width: 60%; }
+.footer-link.w75 { width: 75%; }
+.footer-link.w50 { width: 50%; }
+.footer-contact { display: flex; align-items: center; gap: 8px; }
+.footer-contact-icon { width: 16px; height: 16px; border-radius: 4px; background: var(–accent-light); flex-shrink: 0; }
+.footer-contact-line { height: 7px; flex: 1; background: rgba(255,255,255,.2); border-radius: 3px; }
+.footer-bottom {
+display: flex; justify-content: space-between; align-items: center;
+padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1);
+flex-wrap: wrap; gap: 10px;
+}
+.footer-copy { height: 7px; width: 220px; background: rgba(255,255,255,.2); border-radius: 3px; }
+.footer-socials { display: flex; gap: 8px; }
+.social-icon { width: 28px; height: 28px; border-radius: 6px; background: rgba(255,255,255,.1); }
+
+/* ANNOTATION SYSTEM */
+.annotation {
+position: absolute;
+background: #FFE066;
+border: 1px solid #E6C600;
+border-radius: 4px;
+font-size: 9px;
+font-weight: 600;
+color: #4A3D00;
+padding: 2px 7px;
+white-space: nowrap;
+z-index: 10;
+letter-spacing: .03em;
+}
+.annotation::before {
+content: ’↳ ’;
+}
+
+/* RESPONSIVE NOTE */
+.resp-note {
+max-width: 1100px; margin: 24px auto 0;
+display: flex; gap: 16px; flex-wrap: wrap;
+}
+.resp-card {
+flex: 1; min-width: 200px; background: var(–surface);
+border: 1.5px solid var(–border); border-radius: 10px;
+padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.resp-card-title { font-size: 11px; font-weight: 700; color: var(–accent); text-transform: uppercase; letter-spacing: .1em; }
+.resp-card-line { height: 7px; background: var(–border); border-radius: 3px; }
+</style>
+
+</head>
+<body>
+
+<div class="meta-header">
+  <div>
+    <div class="meta-title">Wireframe — <span>Website Personal Branding</span></div>
+    <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">drg. Spesialis Penyakit Mulut · Wilayah Ciayumajakuning (Cirebon–Indramayu–Majalengka–Kuningan)</div>
+  </div>
+  <div class="meta-badge">Wireframe Design v1.0</div>
+</div>
+
+<div class="section-nav">
+  <div class="nav-chip active">01 Navbar</div>
+  <div class="nav-chip">02 Hero</div>
+  <div class="nav-chip">03 Trust Bar</div>
+  <div class="nav-chip">04 Tentang Saya</div>
+  <div class="nav-chip">05 Layanan</div>
+  <div class="nav-chip">06 Wilayah</div>
+  <div class="nav-chip">07 Testimoni</div>
+  <div class="nav-chip">08 Artikel</div>
+  <div class="nav-chip">09 CTA</div>
+  <div class="nav-chip">10 Footer</div>
+</div>
+
+<div class="wireframe">
+
+  <!-- BROWSER BAR -->
+
+  <div class="browser-bar">
+    <div class="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="url-bar">www.drg-spesialismulut-ciayumajakuning.com</div>
+  </div>
+
+  <!-- ████ SECTION 1: NAVBAR ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">01</span>
+    <div class="section-label">Navigasi Utama</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Sticky · Transparan saat top → solid saat scroll</span>
+  </div>
+  <div class="s-navbar">
+    <div class="nav-logo">
+      <div class="logo-mark">+</div>
+      <div class="logo-text">
+        <div class="wire-text short" style="width:120px;height:11px;background:var(--text)"></div>
+        <div class="wire-text short" style="width:90px;height:7px;margin-top:4px"></div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link"></div>
+      <div class="nav-link"></div>
+      <div class="nav-link"></div>
+      <div class="nav-link"></div>
+      <div class="nav-link"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="height:7px;width:50px;background:var(--border);border-radius:3px;"></div>
+      <div class="nav-cta">Buat Janji</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 2: HERO ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">02</span>
+    <div class="section-label">Hero / Beranda Utama</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Full viewport height · CTA double-action</span>
+  </div>
+  <div class="s-hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></div>
+        Spesialis Penyakit Mulut · Ciayumajakuning
+      </div>
+      <div class="hero-h1">
+        <div class="h1-line" style="width:90%"></div>
+        <div class="h1-line name" style="width:75%"></div>
+        <div class="h1-line" style="width:60%;height:18px;background:var(--text-muted);"></div>
+      </div>
+      <div class="hero-sub">
+        <div class="wire-text full small"></div>
+        <div class="wire-text medium small"></div>
+        <div class="wire-text short small"></div>
+      </div>
+      <div class="hero-actions">
+        <div class="btn-primary">📅 Buat Janji Konsultasi</div>
+        <div class="btn-secondary">Lihat Layanan</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num"></div>
+          <div class="stat-desc"></div>
+        </div>
+        <div style="width:1px;background:var(--border);height:36px;align-self:center;"></div>
+        <div class="stat-item">
+          <div class="stat-num"></div>
+          <div class="stat-desc"></div>
+        </div>
+        <div style="width:1px;background:var(--border);height:36px;align-self:center;"></div>
+        <div class="stat-item">
+          <div class="stat-num"></div>
+          <div class="stat-desc"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img">
+        <div class="img-cross">✕</div>
+        <div style="font-size:11px;color:var(--wire-dark);">Foto Profesional Dokter</div>
+        <div style="font-size:10px;color:var(--border-dark);">Rasio 3:4 · JPG/WebP</div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-icon"></div>
+        <div class="badge-lines">
+          <div style="height:8px;width:80px;background:var(--text);border-radius:3px;"></div>
+          <div style="height:6px;width:60px;background:var(--border);border-radius:3px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 3: TRUST BAR ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">03</span>
+    <div class="section-label">Trust Bar – Asosiasi & Sertifikasi</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Logo PDGI · IDI · Universitas · RS Afiliasi</span>
+  </div>
+  <div class="s-trust">
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <div class="trust-lines">
+        <div class="trust-line" style="width:80px;"></div>
+        <div class="trust-line" style="width:55px;"></div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <div class="trust-lines">
+        <div class="trust-line" style="width:70px;"></div>
+        <div class="trust-line" style="width:50px;"></div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <div class="trust-lines">
+        <div class="trust-line" style="width:90px;"></div>
+        <div class="trust-line" style="width:60px;"></div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <div class="trust-lines">
+        <div class="trust-line" style="width:75px;"></div>
+        <div class="trust-line" style="width:55px;"></div>
+      </div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-icon"></div>
+      <div class="trust-lines">
+        <div class="trust-line" style="width:85px;"></div>
+        <div class="trust-line" style="width:50px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 4: ABOUT ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">04</span>
+    <div class="section-label">Tentang Saya</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Profil + Kredensial + Keahlian</span>
+  </div>
+  <div class="s-about">
+    <div class="about-img-wrap">
+      <div class="about-main-img">
+        <div style="font-size:36px;color:var(--border);">✕</div>
+        <div style="font-size:11px;color:var(--wire-dark);">Foto Suasana Klinik</div>
+      </div>
+      <div class="about-cert-row">
+        <div class="cert-badge">
+          <div class="cert-icon"></div>
+          <div class="cert-line"></div>
+        </div>
+        <div class="cert-badge">
+          <div class="cert-icon"></div>
+          <div class="cert-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="about-tag">
+        <div class="hero-tag">Tentang Dokter</div>
+      </div>
+      <div class="about-h2">
+        <div class="h2-line" style="width:90%;"></div>
+        <div class="h2-line accent" style="width:70%;"></div>
+      </div>
+      <div class="about-body">
+        <div class="wire-text full small"></div>
+        <div class="wire-text full small"></div>
+        <div class="wire-text medium small"></div>
+      </div>
+      <div class="about-body" style="margin-top:4px;">
+        <div class="wire-text full small"></div>
+        <div class="wire-text full small"></div>
+        <div class="wire-text short small"></div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;">Bidang Keahlian</div>
+      <div class="about-expertise">
+        <div class="expertise-item">
+          <div class="exp-dot"></div>
+          <div class="exp-line"></div>
+          <div class="exp-tag"></div>
+        </div>
+        <div class="expertise-item">
+          <div class="exp-dot"></div>
+          <div class="exp-line"></div>
+          <div class="exp-tag"></div>
+        </div>
+        <div class="expertise-item">
+          <div class="exp-dot"></div>
+          <div class="exp-line" style="width:55%;"></div>
+          <div class="exp-tag"></div>
+        </div>
+        <div class="expertise-item">
+          <div class="exp-dot"></div>
+          <div class="exp-line" style="width:65%;"></div>
+          <div class="exp-tag"></div>
+        </div>
+      </div>
+      <div class="btn-primary" style="width:fit-content;margin-top:8px;font-size:12px;">Lihat CV Lengkap →</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 5: LAYANAN ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">05</span>
+    <div class="section-label">Layanan Spesialisasi</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">6 kartu layanan · Ikon + deskripsi + CTA</span>
+  </div>
+  <div class="s-layanan">
+    <div class="section-heading">
+      <div class="sh-tag"><div class="hero-tag">Layanan Kami</div></div>
+      <div class="sh-h">
+        <div class="sh-line" style="width:320px;"></div>
+        <div class="sh-line" style="width:240px;background:var(--accent);height:14px;"></div>
+        <div class="sh-sub" style="width:280px;margin-top:4px;"></div>
+      </div>
+    </div>
+    <div class="layanan-grid">
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:90%;"></div>
+          <div class="card-t" style="width:60%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text full small"></div>
+          <div class="wire-text medium small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:80%;"></div>
+          <div class="card-t" style="width:50%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text full small"></div>
+          <div class="wire-text short small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:85%;"></div>
+          <div class="card-t" style="width:55%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text full small"></div>
+          <div class="wire-text medium small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:75%;"></div>
+          <div class="card-t" style="width:45%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text medium small"></div>
+          <div class="wire-text short small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:88%;"></div>
+          <div class="card-t" style="width:60%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text full small"></div>
+          <div class="wire-text medium small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+      <div class="layanan-card">
+        <div class="card-icon"></div>
+        <div class="card-title">
+          <div class="card-t" style="width:70%;"></div>
+          <div class="card-t" style="width:50%;height:10px;background:var(--border);"></div>
+        </div>
+        <div class="card-body-lines">
+          <div class="wire-text full small"></div>
+          <div class="wire-text medium small"></div>
+          <div class="wire-text short small"></div>
+        </div>
+        <div class="card-cta">Pelajari Lebih →</div>
+      </div>
+    </div>
+    <div class="layanan-cta">
+      <div class="layanan-cta-btn">Lihat Semua Layanan →</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 6: WILAYAH ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">06</span>
+    <div class="section-label">Wilayah Pelayanan – Ciayumajakuning</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Peta interaktif + daftar kota layanan</span>
+  </div>
+  <div class="s-wilayah">
+    <div class="wilayah-content">
+      <div class="hero-tag" style="width:fit-content;">Jangkauan Layanan</div>
+      <div class="about-h2">
+        <div class="h2-line" style="width:85%;"></div>
+        <div class="h2-line accent" style="width:65%;"></div>
+      </div>
+      <div class="about-body">
+        <div class="wire-text full small"></div>
+        <div class="wire-text medium small"></div>
+      </div>
+      <div class="wilayah-kota">
+        <div class="kota-item featured">
+          <div class="kota-dot"></div>
+          <div class="kota-name" style="background:var(--accent);"></div>
+          <div class="kota-desc"></div>
+          <div style="height:18px;width:60px;background:var(--accent);border-radius:4px;font-size:9px;color:white;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;">Lokasi Klinik</div>
+        </div>
+        <div class="kota-item">
+          <div class="kota-dot" style="background:var(--border-dark);"></div>
+          <div class="kota-name"></div>
+          <div class="kota-desc"></div>
+        </div>
+        <div class="kota-item">
+          <div class="kota-dot" style="background:var(--border-dark);"></div>
+          <div class="kota-name"></div>
+          <div class="kota-desc"></div>
+        </div>
+        <div class="kota-item">
+          <div class="kota-dot" style="background:var(--border-dark);"></div>
+          <div class="kota-name"></div>
+          <div class="kota-desc"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <div class="btn-primary" style="width:fit-content;font-size:12px;">📍 Lihat di Google Maps</div>
+        <div class="btn-secondary" style="font-size:12px;">Jadwal Praktik</div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <div style="font-weight:600;font-size:12px;color:var(--text-muted);">Peta Interaktif</div>
+      <div style="font-size:10px;color:var(--border-dark);">Cirebon · Indramayu · Majalengka · Kuningan</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 7: TESTIMONI ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">07</span>
+    <div class="section-label">Testimoni Pasien</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">3 kolom · Rating bintang · Asal kota</span>
+  </div>
+  <div class="s-testimoni">
+    <div class="section-heading testi-heading" style="margin-bottom:0;">
+      <div class="sh-tag"><div class="hero-tag" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--accent-light);">Kata Pasien Kami</div></div>
+      <div class="sh-h" style="margin-top:12px;">
+        <div class="sh-line" style="width:300px;background:rgba(255,255,255,.7);"></div>
+        <div class="sh-sub" style="width:220px;background:rgba(255,255,255,.3);margin-top:4px;"></div>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="testi-body">
+          <div class="testi-line" style="width:100%;"></div>
+          <div class="testi-line" style="width:95%;"></div>
+          <div class="testi-line" style="width:80%;"></div>
+        </div>
+        <div class="testi-author">
+          <div class="author-avatar"></div>
+          <div class="author-info">
+            <div class="author-name"></div>
+            <div class="author-loc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="testi-body">
+          <div class="testi-line" style="width:100%;"></div>
+          <div class="testi-line" style="width:90%;"></div>
+          <div class="testi-line" style="width:70%;"></div>
+        </div>
+        <div class="testi-author">
+          <div class="author-avatar"></div>
+          <div class="author-info">
+            <div class="author-name"></div>
+            <div class="author-loc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+        <div class="testi-body">
+          <div class="testi-line" style="width:100%;"></div>
+          <div class="testi-line" style="width:85%;"></div>
+          <div class="testi-line" style="width:65%;"></div>
+        </div>
+        <div class="testi-author">
+          <div class="author-avatar"></div>
+          <div class="author-info">
+            <div class="author-name"></div>
+            <div class="author-loc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 8: ARTIKEL ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">08</span>
+    <div class="section-label">Artikel & Edukasi Kesehatan Mulut</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">Blog / Konten edukasi · SEO lokal</span>
+  </div>
+  <div class="s-artikel">
+    <div class="section-heading">
+      <div class="sh-tag"><div class="hero-tag">Artikel Kesehatan</div></div>
+      <div class="sh-h" style="margin-top:10px;">
+        <div class="sh-line" style="width:280px;"></div>
+        <div class="sh-sub" style="width:220px;margin-top:4px;"></div>
+      </div>
+    </div>
+    <div class="artikel-grid">
+      <div class="artikel-card featured">
+        <div class="artikel-img" style="aspect-ratio:4/3;">✕ Gambar Artikel Unggulan</div>
+        <div class="artikel-body">
+          <div class="artikel-tag"></div>
+          <div class="artikel-title">
+            <div class="artikel-t" style="width:90%;"></div>
+            <div class="artikel-t" style="width:80%;"></div>
+            <div class="artikel-t" style="width:60%;height:8px;background:var(--border);"></div>
+          </div>
+          <div class="artikel-meta">
+            <div class="artikel-meta-item"></div>
+            <div class="artikel-meta-item" style="width:40px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="artikel-card">
+        <div class="artikel-img">✕ Gambar</div>
+        <div class="artikel-body">
+          <div class="artikel-tag"></div>
+          <div class="artikel-title">
+            <div class="artikel-t" style="width:90%;"></div>
+            <div class="artikel-t" style="width:70%;"></div>
+          </div>
+          <div class="artikel-meta">
+            <div class="artikel-meta-item"></div>
+          </div>
+        </div>
+      </div>
+      <div class="artikel-card">
+        <div class="artikel-img">✕ Gambar</div>
+        <div class="artikel-body">
+          <div class="artikel-tag"></div>
+          <div class="artikel-title">
+            <div class="artikel-t" style="width:85%;"></div>
+            <div class="artikel-t" style="width:65%;"></div>
+          </div>
+          <div class="artikel-meta">
+            <div class="artikel-meta-item"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px;border:1.5px solid var(--accent);border-radius:8px;font-size:12px;color:var(--accent);font-weight:600;">Lihat Semua Artikel →</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 9: CTA ████ -->
+
+  <div class="section-divider">
+    <span class="section-num">09</span>
+    <div class="section-label">Call-to-Action – Konsultasi</div>
+    <hr>
+    <span style="font-size:10px;color:var(--text-muted);">WhatsApp + Form Online + Telepon</span>
+  </div>
+  <div class="s-cta">
+    <div class="cta-content">
+      <div class="hero-tag" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25);color:white;">Siap Berkonsultasi?</div>
+      <div class="cta-h">
+        <div class="cta-line" style="width:360px;"></div>
+        <div class="cta-line" style="width:280px;height:16px;background:rgba(255,255,255,.5);"></div>
+        <div class="cta-sub" style="width:300px;margin-top:4px;"></div>
+      </div>
+    </div>
+    <div class="cta-buttons">
+      <div class="cta-btn-1">💬 Chat WhatsApp</div>
+      <div class="cta-btn-2">📋 Form Online</div>
+      <div class="cta-btn-2">📞 Hubungi Kami</div>
+    </div>
+    <div class="cta-channels">
+      <div class="channel-badge"><div class="channel-icon"></div>WhatsApp</div>
+      <div class="channel-badge"><div class="channel-icon"></div>Instagram</div>
+      <div class="channel-badge"><div class="channel-icon"></div>Facebook</div>
+      <div class="channel-badge"><div class="channel-icon"></div>Google Maps</div>
+    </div>
+  </div>
+
+  <!-- ████ SECTION 10: FOOTER ████ -->
+
+  <div class="section-divider" style="background:#1E1C1A;border-color:#333;">
+    <span class="section-num" style="background:#2C2825;color:#aaa;border-color:#444;">10</span>
+    <div class="section-label" style="background:#2C2825;border-color:#444;color:#7DAF9C;">Footer</div>
+    <hr style="border-color:#333;">
+    <span style="font-size:10px;color:#666;">Profil · Navigasi · Kontak · Sosmed · PDGI</span>
+  </div>
+  <div class="s-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border:2px solid var(--accent-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--accent-light);">+</div>
+          <div>
+            <div style="height:10px;width:120px;background:rgba(255,255,255,.5);border-radius:3px;"></div>
+            <div style="height:7px;width:90px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:4px;"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="height:6px;width:100%;background:rgba(255,255,255,.15);border-radius:3px;"></div>
+          <div style="height:6px;width:90%;background:rgba(255,255,255,.15);border-radius:3px;"></div>
+          <div style="height:6px;width:75%;background:rgba(255,255,255,.15);border-radius:3px;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+          <div class="footer-contact"><div class="footer-contact-icon"></div><div class="footer-contact-line"></div></div>
+          <div class="footer-contact"><div class="footer-contact-icon"></div><div class="footer-contact-line"></div></div>
+          <div class="footer-contact"><div class="footer-contact-icon"></div><div class="footer-contact-line"></div></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w60"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w50"></div>
+        <div class="footer-link w60"></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w50"></div>
+        <div class="footer-link w60"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w50"></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w60"></div>
+        <div class="footer-link w75"></div>
+        <div class="footer-link w50"></div>
+        <div style="height:26px;background:var(--accent);border-radius:6px;margin-top:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:600;">Daftar Newsletter</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy"></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div style="height:6px;width:60px;background:rgba(255,255,255,.2);border-radius:3px;"></div>
+        <div style="width:1px;height:14px;background:rgba(255,255,255,.1);"></div>
+        <div style="height:6px;width:60px;background:rgba(255,255,255,.2);border-radius:3px;"></div>
+      </div>
+      <div class="footer-socials">
+        <div class="social-icon"></div>
+        <div class="social-icon"></div>
+        <div class="social-icon"></div>
+        <div class="social-icon"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .wireframe -->
+
+<!-- RESPONSIVE NOTES -->
+
+<div class="resp-note">
+  <div class="resp-card">
+    <div class="resp-card-title">🖥 Desktop (>1024px)</div>
+    <div class="resp-card-line" style="width:90%"></div>
+    <div class="resp-card-line" style="width:75%"></div>
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Grid 2–3 kolom · Sticky navbar · Hero split layout</div>
+  </div>
+  <div class="resp-card">
+    <div class="resp-card-title">📱 Mobile (<768px)</div>
+    <div class="resp-card-line" style="width:80%"></div>
+    <div class="resp-card-line" style="width:65%"></div>
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">1 kolom · Hamburger menu · Floating WhatsApp button</div>
+  </div>
+  <div class="resp-card">
+    <div class="resp-card-title">🎨 Warna Utama</div>
+    <div style="display:flex;gap:6px;margin-top:4px;">
+      <div style="width:28px;height:28px;border-radius:5px;background:#3D6B5C;"></div>
+      <div style="width:28px;height:28px;border-radius:5px;background:#2C2825;"></div>
+      <div style="width:28px;height:28px;border-radius:5px;background:#F5F2EE;"></div>
+      <div style="width:28px;height:28px;border-radius:5px;background:#C8DDD7;"></div>
+    </div>
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">Hijau forrest · Coklat gelap · Krem · Mint</div>
+  </div>
+  <div class="resp-card">
+    <div class="resp-card-title">⚡ Fitur Khusus</div>
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;line-height:1.6;">
+      • Tombol WA floating selalu tampil<br>
+      • Form booking terintegrasi<br>
+      • SEO lokal Ciayumajakuning<br>
+      • Peta Google Maps embed
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
